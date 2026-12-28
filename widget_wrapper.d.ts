@@ -475,6 +475,17 @@ export declare class Survicate {
   showSurvey(id: string, options?: ShowSurveyOptions): boolean;
 
   /**
+   * Close the currently displayed survey (widget or feedback)
+   *
+   * Fires the same close flow as when the user clicks the close button,
+   * including survey_closed event and integrations.
+   *
+   * @param surveyId - Optional. If provided, only the survey with that ID is closed (if open).
+   * If omitted, all open surveys are closed. Use survey ID for multiple widgets on one site.
+   */
+  closeSurvey(surveyId?: string): void;
+
+  /**
    * Re-evaluate targeting rules and show surveys if conditions are met
    *
    * This method rechecks all targeting rules for available surveys
@@ -558,6 +569,43 @@ export declare class Survicate {
    * @param attributes - Object containing visitor attributes
    */
   setVisitorTraits(attributes: VisitorAttributes): void;
+
+  /**
+   * Force the survey language to a specific IETF language tag
+   *
+   * This method overrides all automatic language detection methods (URL parameters,
+   * path segments, TLD, and browser language). Call it when a survey is displayed:
+   * without an open survey it does nothing. To set the language earlier, use the
+   * `forcedLanguage` config option.
+   *
+   * @example
+   * ```javascript
+   * // Force surveys to display in French
+   * survicate.setSurveyLanguage('fr');
+   *
+   * // Force surveys to display in Brazilian Portuguese
+   * survicate.setSurveyLanguage('pt-BR');
+   * ```
+   *
+   * @param languageTag - IETF language tag (e.g., "en", "haw", "pt-BR")
+   */
+  setSurveyLanguage(languageTag: string): void;
+
+  /**
+   * Set the theme mode for displaying surveys
+   *
+   * This method allows you to control whether surveys use light or dark theme.
+   * Note: "auto" mode is not available via API and is the default behavior.
+   *
+   * @example
+   * ```javascript
+   * // Force surveys to use dark theme
+   * survicate.setThemeMode('dark');
+   * ```
+   *
+   * @param mode - Theme mode: "light" or "dark" (case-insensitive)
+   */
+  setThemeMode(mode: string): void;
 
   /**
    * Destroy the current visitor session and reset all data
